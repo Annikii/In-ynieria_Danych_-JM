@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: trf_appointments_scd1
+    description: "Ostatnia wersja każdej wizyty (SCD typu 1)."
+    columns:
+      - name: id
+        description: "Klucz biznesowy wizyty."
+        data_tests:
+          - unique
+          - not_null
+      - name: client_id
+        description: "Klucz obcy do tabeli klientów."
+        data_tests:
+          - not_null
+          - relationships:
+              to: source('ljm_source', 'clients')
+              field: client_id
+      - name: doctor_id
+        description: "Klucz obcy do tabeli lekarzy."
+        data_tests:
+          - not_null
+          - relationships:
+              to: source('ljm_source', 'doctors')
+              field: doctor_id
+      - name: appointment_reason
+        description: "Powód wizyty."
+      - name: status
+        description: "Status wizyty."
+      - name: appointment_date
+        description: "Data i godzina zaplanowanej wizyty."
+      - name: created_at
+        description: "Data utworzenia rekordu."
+      - name: updated_at
+        description: "Data i godzina ostatniej modyfikacji rekordu."
+        data_tests:
+          - not_null
+
+  - name: trf_appointments_scd2
+    description: "Historia zmian wizyt (SCD typu 2)."
+    columns:
+      - name: appointments_sk
+        description: "Klucz zastępczy (surrogate key) wersji rekordu."
+        data_tests:
+          - unique
+          - not_null
+      - name: id
+        description: "Klucz biznesowy wizyty (może powtarzać się w kolejnych wersjach)."
+        data_tests:
+          - not_null
+      - name: client_id
+        description: "Klucz obcy do tabeli klientów."
+        data_tests:
+          - not_null
+      - name: doctor_id
+        description: "Klucz obcy do tabeli lekarzy."
+        data_tests:
+          - not_null
+      - name: appointment_reason
+        description: "Powód wizyty."
+      - name: status
+        description: "Status wizyty."
+      - name: appointment_date
+        description: "Data i godzina zaplanowanej wizyty."
+      - name: created_at
+        description: "Data utworzenia rekordu."
+      - name: valid_from
+        description: "Data początku obowiązywania wersji."
+        data_tests:
+          - not_null
+      - name: valid_to
+        description: "Data końca obowiązywania wersji (NULL dla aktualnej)."
+      - name: is_active
+        description: "Flaga oznaczająca aktualną wersję rekordu."
+        data_tests:
+          - not_null
+
+  - name: trf_appointments_scd2_uf
+    description: "Model SCD2 rozszerzony o zakres dat (jeden wiersz na wizytę na dzień)."
+    columns:
+      - name: id
+        description: "Klucz biznesowy wizyty."
+      - name: client_id
+        description: "Klucz obcy do tabeli klientów."
+      - name: doctor_id
+        description: "Klucz obcy do tabeli lekarzy."
+      - name: appointment_reason
+        description: "Powód wizyty."
+      - name: status
+        description: "Status wizyty."
+      - name: appointment_date
+        description: "Data i godzina zaplanowanej wizyty."
+      - name: created_at
+        description: "Data utworzenia rekordu."
+      - name: valid_from
+        description: "Data początku obowiązywania wersji."
+      - name: valid_to
+        description: "Data końca obowiązywania wersji."
+      - name: is_active
+        description: "Flaga oznaczająca aktualną wersję rekordu."
+      - name: reference_date
+        description: "Konkretny dzień z wygenerowanego zakresu dat."
