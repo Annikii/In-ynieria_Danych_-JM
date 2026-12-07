@@ -1,0 +1,7 @@
+sources:
+  - name: ljm_source
+    database: inzynieria-danych-ljm
+    schema: ljm
+    tables:
+      - name: appointments
+        identifier: appointments
