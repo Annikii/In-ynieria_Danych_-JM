@@ -5,3 +5,7 @@ sources:
     tables:
       - name: appointments
         identifier: appointments
+      - name: clients
+        identifier: clients
+      - name: doctors
+        identifier: doctors
