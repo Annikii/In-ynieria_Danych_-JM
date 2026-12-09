@@ -1,3 +1,9 @@
+{{
+    config(
+        materialized = 'table'
+    )
+}}
+
 with base as (
 
     select * except (appointments_sk)
@@ -7,14 +13,17 @@ with base as (
 
 dates as (
 
-    SELECT day
-    FROM UNNEST((
-    SELECT GENERATE_DATE_ARRAY(MIN(valid_from), MAX(valid_from))
-    FROM base
-    )) AS day
+    select day
+    from unnest((
+        select generate_date_array(min(valid_from), max(valid_from))
+        from base
+    )) as day
 
 )
 
-select base.*, dates.day as reference_date
+select
+    base.*,
+    dates.day as reference_date
 from base
-    join dates on dates.day between base.valid_from and base.valid_to
+join dates
+    on dates.day between base.valid_from and coalesce(base.valid_to, date '9999-12-31')
